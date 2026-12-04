@@ -1,0 +1,32 @@
+name: 'Pull Request'
+on:
+  pull_request:
+    branches:
+      - master
+    paths-ignore:
+      - .gitignore
+      - README.md
+      - LICENSE
+
+jobs:
+  pull-request:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # 7.0.1
+
+        with:
+          fetch-depth: 0  # for posts's lastmod
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94  # 1.336.0
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Test Site
+        run: bash tools/test.sh
+        env:
+          JEKYLL_ENV: production
