@@ -85,7 +85,7 @@ If your repository is public, you can leave the access token empty. For a privat
 
 Put the token in a local `.env` file alongside the controller's Compose file, not in the deployment repository.
 
-```dotenv
+```text
 GIT_ACCESS_TOKEN=replace-with-your-token
 ```
 
@@ -140,7 +140,7 @@ From your local copy of the deployment repository, commit and push the files.
 
 ```bash
 git add .doco-cd.yml deployments/docker-01/compose.yaml
-git commit -m "feat: deploy demo application"
+git commit -m "feat(app): deploy demo application"
 git push
 ```
 
@@ -170,7 +170,7 @@ Commit the change, push it, and watch the controller logs.
 
 ```bash
 git add deployments/docker-01/compose.yaml
-git commit -m "chore: update demo app to v1.1.0"
+git commit -m "chore(app): update demo app to v1.1.0"
 git push
 ```
 
@@ -311,7 +311,7 @@ Commit both changes and push.
 
 ```bash
 git add .doco-cd.yml deployments/docker-02/compose.yaml
-git commit -m "feat: deploy application to docker-02"
+git commit -m "feat(app): deploy application to docker-02"
 git push
 ```
 
@@ -345,7 +345,7 @@ In the existing Doco-CD container's `environment:` section, add the following se
 
 Set the corresponding values in the local controller `.env` file.
 
-```dotenv
+```text
 SECRET_PROVIDER_CONNECT_HOST=https://your-connect-server.example.lan
 SECRET_PROVIDER_CONNECT_TOKEN=replace-with-your-connect-token
 ```
